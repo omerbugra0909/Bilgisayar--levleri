@@ -1,0 +1,133 @@
+@model IEnumerable<Bilgisayarİşlevleri.Models.Bilgisayar>
+
+@{
+    ViewData["Title"] = "Bilgisayarlar";
+}
+
+<div class="mb-4 d-flex justify-content-between align-items-center">
+    <h1><i class="bi bi-pc-display"></i>Bilgisayarlar</h1>
+    <a asp-action="Create" class="btn btn-primary btn-lg">
+        <i class="bi bi-plus-circle me-2"></i>Yeni Bilgisayar Ekle
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info d-flex align-items-center">
+        <i class="bi bi-info-circle me-2"></i>
+        <span>Henüz bilgisayar eklenmemiş. <a asp-action="Create">Yeni bir bilgisayar ekleyin</a></span>
+    </div>
+}
+else
+{
+    <div class="pc-grid">
+        @foreach (var item in Model)
+        {
+            <div class="pc-card shadow-sm">
+                <div class="pc-card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="pc-card-title mb-0">
+                            <i class="bi bi-server me-2"></i>@item.Ad
+                        </h5>
+                        <small class="text-white-50">ID: @item.Id</small>
+                    </div>
+                    <div class="text-end">
+                        <div class="price-badge">
+                            ₺@item.Fiyat.ToString("N0")
+                        </div>
+                        <span class="badge bg-light text-dark smaller-badge">
+                            <i class="bi bi-check-circle-fill me-1"></i>Aktif
+                        </span>
+                    </div>
+                </div>
+                <div class="pc-card-body">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="spec-box">
+                                <div class="spec-icon">
+                                    <i class="bi bi-memory"></i>
+                                </div>
+                                <div class="spec-content">
+                                    <small class="spec-label">RAM</small>
+                                    <p class="spec-value">@item.Ram</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="spec-box">
+                                <div class="spec-icon">
+                                    <i class="bi bi-cpu"></i>
+                                </div>
+                                <div class="spec-content">
+                                    <small class="spec-label">CPU</small>
+                                    <p class="spec-value">@item.Cpu</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="spec-box">
+                                <div class="spec-icon">
+                                    <i class="bi bi-gpu-card"></i>
+                                </div>
+                                <div class="spec-content">
+                                    <small class="spec-label">GPU</small>
+                                    <p class="spec-value">@item.Gpu</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="spec-box">
+                                <div class="spec-icon">
+                                    <i class="bi bi-hdd"></i>
+                                </div>
+                                <div class="spec-content">
+                                    <small class="spec-label">Disk</small>
+                                    <p class="spec-value">@item.Disk</p>
+                                </div>
+                            </div>
+                        </div>
+                        @if (!string.IsNullOrEmpty(item.Anakart))
+                        {
+                            <div class="col-12">
+                                <div class="spec-box-full">
+                                    <i class="bi bi-diagram-3 me-2"></i>
+                                    <small class="spec-label">Anakart:</small>
+                                    <span class="ms-1">@item.Anakart</span>
+                                </div>
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(item.GucKaynagi))
+                        {
+                            <div class="col-6">
+                                <div class="spec-box-mini">
+                                    <i class="bi bi-lightning-fill me-1"></i>
+                                    <small>@item.GucKaynagi</small>
+                                </div>
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(item.Kasa))
+                        {
+                            <div class="col-6">
+                                <div class="spec-box-mini">
+                                    <i class="bi bi-box me-1"></i>
+                                    <small>@item.Kasa</small>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="pc-card-footer">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm flex-fill" title="Detayları göster">
+                        <i class="bi bi-eye me-1"></i>Detay
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm flex-fill" title="Düzenle">
+                        <i class="bi bi-pencil me-1"></i>Düzenle
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm flex-fill" title="Sil">
+                        <i class="bi bi-trash me-1"></i>Sil
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+}

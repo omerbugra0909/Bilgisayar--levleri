@@ -1,0 +1,74 @@
+@model Bilgisayarİşlevleri.Models.Bilgisayar
+
+@{
+    ViewData["Title"] = "Bilgisayar Sil";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="btn btn-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Geri Dön
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 mx-auto">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-exclamation-triangle me-2"></i>Bilgisayarı Sil
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-circle me-2"></i>
+                    <strong>Dikkat!</strong> Bu işlem geri alınamaz. Aşağıdaki bilgisayarı silmek istediğinizden emin misiniz?
+                </div>
+
+                <div class="mb-4 p-3 bg-light rounded">
+                    <h5 class="mb-3">
+                        <i class="bi bi-server me-2"></i>@Model.Ad
+                    </h5>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            <small class="text-muted">RAM</small>
+                            <p class="mb-0 fw-500">@Model.Ram</p>
+                        </div>
+                        <div class="col-md-6">
+                            <small class="text-muted">CPU</small>
+                            <p class="mb-0 fw-500">@Model.Cpu</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            <small class="text-muted">GPU</small>
+                            <p class="mb-0 fw-500">@Model.Gpu</p>
+                        </div>
+                        <div class="col-md-6">
+                            <small class="text-muted">Disk</small>
+                            <p class="mb-0 fw-500">@Model.Disk</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-2">
+                        <div class="col-md-12">
+                            <small class="text-muted">Fiyat</small>
+                            <p class="mb-0 fw-bold" style="color: #00b4ef; font-size: 1.1rem;">₺@Model.Fiyat.ToString("N0")</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="bi bi-trash me-2"></i>Kalıcı Olarak Sil
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,114 @@
+@model Bilgisayarİşlevleri.Models.Bilgisayar
+
+@{
+    ViewData["Title"] = "Yeni Bilgisayar Ekle";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="btn btn-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Geri Dön
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="bi bi-plus-circle me-2"></i>Yeni Bilgisayar Ekle
+                </h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Ad" class="form-label">
+                            <i class="bi bi-tag me-1"></i>Bilgisayar Adı
+                        </label>
+                        <input asp-for="Ad" class="form-control" placeholder="ör: Gaming PC" />
+                        <span asp-validation-for="Ad" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Ram" class="form-label">
+                            <i class="bi bi-memory me-1"></i>RAM
+                        </label>
+                        <input asp-for="Ram" class="form-control" placeholder="ör: 32 GB 3600 MHz" />
+                        <span asp-validation-for="Ram" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Cpu" class="form-label">
+                            <i class="bi bi-cpu me-1"></i>İşlemci (CPU)
+                        </label>
+                        <input asp-for="Cpu" class="form-control" placeholder="ör: Intel Core i9-13900K" />
+                        <span asp-validation-for="Cpu" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Gpu" class="form-label">
+                            <i class="bi bi-gpu-card me-1"></i>Grafik Kartı (GPU)
+                        </label>
+                        <input asp-for="Gpu" class="form-control" placeholder="ör: NVIDIA RTX 4070" />
+                        <span asp-validation-for="Gpu" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Disk" class="form-label">
+                            <i class="bi bi-hdd me-1"></i>Depolama (Disk)
+                        </label>
+                        <input asp-for="Disk" class="form-control" placeholder="ör: 1TB NVMe SSD" />
+                        <span asp-validation-for="Disk" class="text-danger small"></span>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="mb-3">
+                        <label asp-for="Anakart" class="form-label">
+                            <i class="bi bi-diagram-3 me-1"></i>Anakart
+                        </label>
+                        <input asp-for="Anakart" class="form-control" placeholder="ör: ASUS ROG Z790" />
+                        <span asp-validation-for="Anakart" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="GucKaynagi" class="form-label">
+                            <i class="bi bi-lightning-fill me-1"></i>Güç Kaynağı
+                        </label>
+                        <input asp-for="GucKaynagi" class="form-control" placeholder="ör: 850W" />
+                        <span asp-validation-for="GucKaynagi" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Kasa" class="form-label">
+                            <i class="bi bi-box me-1"></i>Kasa
+                        </label>
+                        <input asp-for="Kasa" class="form-control" placeholder="ör: Corsair 4000X Airflow" />
+                        <span asp-validation-for="Kasa" class="text-danger small"></span>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="mb-4">
+                        <label asp-for="Fiyat" class="form-label">
+                            <i class="bi bi-tag me-1"></i>Fiyat (₺)
+                        </label>
+                        <input asp-for="Fiyat" type="number" class="form-control" placeholder="0" step="0.01" />
+                        <span asp-validation-for="Fiyat" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle me-2"></i>Bilgisayarı Ekle
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

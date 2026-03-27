@@ -1,0 +1,124 @@
+@model Bilgisayarİşlevleri.Models.Bilgisayar
+
+@{
+    ViewData["Title"] = "Bilgisayar Detayları";
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="btn btn-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Geri Dön
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="bi bi-server me-2"></i>@Model.Ad
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="detail-group">
+                            <label class="form-label text-muted small">
+                                <i class="bi bi-memory me-1"></i>RAM
+                            </label>
+                            <p class="fs-6 fw-500">@Model.Ram</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-group">
+                            <label class="form-label text-muted small">
+                                <i class="bi bi-cpu me-1"></i>CPU
+                            </label>
+                            <p class="fs-6 fw-500">@Model.Cpu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="detail-group">
+                            <label class="form-label text-muted small">
+                                <i class="bi bi-gpu-card me-1"></i>GPU
+                            </label>
+                            <p class="fs-6 fw-500">@Model.Gpu</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-group">
+                            <label class="form-label text-muted small">
+                                <i class="bi bi-hdd me-1"></i>Disk
+                            </label>
+                            <p class="fs-6 fw-500">@Model.Disk</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="detail-group">
+                            <label class="form-label text-muted small">
+                                <i class="bi bi-diagram-3 me-1"></i>Anakart
+                            </label>
+                            <p class="fs-6 fw-500">@(string.IsNullOrEmpty(Model.Anakart) ? "Belirtilmemiş" : Model.Anakart)</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="detail-group">
+                            <label class="form-label text-muted small">
+                                <i class="bi bi-lightning-fill me-1"></i>Güç Kaynağı
+                            </label>
+                            <p class="fs-6 fw-500">@(string.IsNullOrEmpty(Model.GucKaynagi) ? "Belirtilmemiş" : Model.GucKaynagi)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <div class="detail-group">
+                            <label class="form-label text-muted small">
+                                <i class="bi bi-box me-1"></i>Kasa
+                            </label>
+                            <p class="fs-6 fw-500">@(string.IsNullOrEmpty(Model.Kasa) ? "Belirtilmemiş" : Model.Kasa)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-3" />
+
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <div class="detail-group">
+                            <label class="form-label text-muted small">
+                                <i class="bi bi-tag me-1"></i>Fiyat
+                            </label>
+                            <p class="fs-5 fw-bold" style="color: #00b4ef;">₺@Model.Fiyat.ToString("N0")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-light d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                    <i class="bi bi-pencil me-1"></i>Düzenle
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                    <i class="bi bi-trash me-1"></i>Sil
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .detail-group {
+        padding-bottom: 1rem;
+    }
+    
+    .detail-group p {
+        margin: 0;
+        color: #2c3e50;
+    }
+</style>
